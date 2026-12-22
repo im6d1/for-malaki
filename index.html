@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>كل عام وأنتي ملاكي 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marhey:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#f6c3d2; --pink2:#f2a9c0; --rose:#e57b9d; --matcha:#b4c99a; --matcha2:#93b073; --leaf:#5f7d45;
+  --cream:#fdf5e6; --ink:#4a3a33; --brown:#8a5a3c; --red:#b3262e; --line:#4a3a33;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"IBM Plex Sans Arabic",sans-serif;color:var(--ink);overflow:hidden;user-select:none;background:var(--pink)}
+.scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;opacity:0;visibility:hidden;transform:scale(1.03);transition:opacity .8s var(--ease),transform .8s var(--ease),visibility 0s .8s;overflow:hidden}
+.scene.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.bg-pink{background:radial-gradient(90% 60% at 30% 20%,#fbd9e3 0%,transparent 60%),radial-gradient(80% 60% at 80% 90%,#f7b9cc 0%,transparent 60%),var(--pink)}
+.bg-green{background:radial-gradient(80% 60% at 50% 0%,#cddcb8 0%,transparent 60%),var(--matcha)}
+.script{font-family:"Aref Ruqaa",serif;font-weight:700;color:#b8577a;font-size:clamp(40px,10vw,68px);line-height:1.2}
+.pill{font-family:Marhey,sans-serif;font-weight:600;font-size:16px;border:2px solid var(--line);border-radius:999px;padding:8px 26px;background:var(--pink);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--line);transition:transform .15s}
+.pill:active{transform:translateY(3px);box-shadow:none}
+.pill.green{background:var(--matcha)}
+.float{animation:float 3.2s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.doodle{position:absolute;pointer-events:none}
+
+/* النافذة القديمة */
+.win{position:relative;width:min(430px,92vw);background:var(--cream);border:2.5px solid var(--line);border-radius:14px;box-shadow:5px 6px 0 rgba(74,58,51,.18)}
+.win .bar{height:34px;border-bottom:2.5px solid var(--line);background:var(--matcha);border-radius:11px 11px 0 0;display:flex;align-items:center;justify-content:flex-start;gap:5px;padding:0 8px;direction:ltr;justify-content:flex-end}
+.win .bar i{width:18px;height:18px;border:2px solid var(--line);border-radius:4px;background:var(--cream);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;line-height:1}
+.win .body{padding:22px 20px 20px}
+.q{display:flex;align-items:center;gap:14px;justify-content:center}
+.q .ex{flex:none;width:52px;height:52px;border:2.5px solid var(--line);border-radius:50%;background:#fff6c9;display:grid;place-items:center;font-family:Marhey;font-weight:700;font-size:28px}
+.q h2{font-family:Marhey,sans-serif;font-weight:600;font-size:clamp(19px,5vw,24px);line-height:1.5}
+.choices{display:flex;gap:14px;justify-content:center;margin-top:20px}
+.choices button{font-family:Marhey,sans-serif;font-weight:600;font-size:16px;border:2.5px solid var(--line);border-radius:8px;padding:8px 18px;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.choices button:active{transform:translateY(3px);box-shadow:none}
+.y{background:var(--matcha)}.n{background:var(--pink2)}
+.err{position:fixed;z-index:30;width:190px;background:var(--cream);border:2px solid var(--line);border-radius:10px;box-shadow:4px 4px 0 rgba(74,58,51,.2);animation:pop .3s var(--ease)}
+.err .bar{height:24px;background:var(--pink2);border-bottom:2px solid var(--line);border-radius:8px 8px 0 0;display:flex;align-items:center;justify-content:space-between;padding:0 8px;font-size:12px;font-weight:700}
+.err p{font-size:13px;padding:10px 10px 6px;line-height:1.6;display:flex;gap:8px;align-items:center}
+.err p b{flex:none;width:22px;height:22px;border:2px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:12px}
+.err button{margin:0 auto 10px;display:block;font-family:inherit;font-size:12px;font-weight:700;border:2px solid var(--line);border-radius:6px;background:#fff;padding:2px 16px;cursor:pointer}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+
+/* لوحة الأرقام */
+.date{display:flex;gap:8px;justify-content:center;align-items:center;direction:ltr;margin:14px 0 14px}
+.date span{min-width:64px;height:36px;border:2px solid var(--line);border-radius:7px;background:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;color:#bbb}
+.date span.f{color:var(--ink)}.date span.cur{outline:3px solid var(--pink2)}
+.date span.y4{min-width:84px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr;width:min(270px,100%);margin:0 auto}
+.keys button{height:40px;border:2px solid var(--line);border-radius:7px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 2px 0 var(--line)}
+.keys button:nth-child(odd){background:var(--pink)}.keys button:nth-child(even){background:var(--matcha)}
+.keys button:active{transform:translateY(2px);box-shadow:none}
+.unlock{margin-top:14px;width:min(270px,100%);height:40px;border:2px solid var(--line);border-radius:8px;background:var(--pink2);font-family:Marhey;font-weight:600;font-size:15px;cursor:pointer}
+.hint{font-size:12px;color:#9b7f74;margin-top:4px}
+#dateMsg{font-size:13px;line-height:1.8;margin-top:10px}
+#dateMsg.tip{background:#fde3ea;border:2px solid var(--line);border-radius:10px;padding:8px 12px;animation:pop .3s var(--ease)}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+/* أغنية لك */
+.paper{background:
+  radial-gradient(circle at 12% 18%,rgba(229,123,157,.25) 0 60px,transparent 61px),
+  radial-gradient(circle at 88% 80%,rgba(229,123,157,.22) 0 80px,transparent 81px),
+  repeating-linear-gradient(0deg,rgba(74,58,51,.025) 0 2px,transparent 2px 6px),#f8ece0}
+.collage{position:relative;width:min(760px,100%);height:min(480px,82vh)}
+.collage .title{position:absolute;top:0;right:4%;transform:rotate(-4deg)}
+.player{position:absolute;right:6%;top:30%;width:min(330px,62vw);background:var(--red);color:#fff;border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center;transform:rotate(-3deg);box-shadow:6px 8px 0 rgba(74,58,51,.18);z-index:3;text-align:right}
+.cover{flex:none;width:86px;height:86px;border-radius:8px;background:linear-gradient(135deg,#f2a9c0,#e57b9d);display:grid;place-items:center;font-size:34px}
+.player h3{font-size:15px;font-weight:700}.player small{font-size:12px;opacity:.8}
+.bar2{height:4px;background:rgba(255,255,255,.3);border-radius:4px;margin-top:10px;overflow:hidden}.bar2 b{display:block;height:100%;width:0;background:#fff}
+.play{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--red);font-size:16px;cursor:pointer}
+.photo{position:absolute;background:#fff;padding:8px 8px 26px;box-shadow:5px 6px 0 rgba(74,58,51,.15);border:1.5px solid rgba(74,58,51,.15)}
+.photo .ph{width:100%;height:100%;background:repeating-linear-gradient(45deg,#f6dbe3 0 10px,#f9e7ec 10px 20px);display:grid;place-items:center;color:#b8577a;font-size:13px;font-weight:500;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.tape{position:absolute;width:70px;height:22px;background:rgba(180,201,154,.75);top:-10px;left:50%;margin-left:-35px;transform:rotate(-6deg)}
+.cd{position:absolute;top:2%;left:4%;width:150px;height:150px;animation:spin 8s linear infinite;z-index:1}
+.vinyl{position:absolute;bottom:4%;left:-40px;width:170px;height:170px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.note{position:absolute;font-family:"Aref Ruqaa";font-size:17px;color:#9b5a6f;line-height:1.3}
+
+/* ماتشا */
+.checker{background:conic-gradient(var(--matcha2) 25%,var(--cream) 0 50%,var(--matcha2) 0 75%,var(--cream) 0) 0 0/64px 64px}
+.board{position:relative;width:min(820px,100%);height:min(500px,86vh)}
+.sticker{position:absolute;background:var(--cream);border:3px solid var(--rose);border-radius:18px;box-shadow:0 0 0 5px var(--cream),5px 7px 0 5px rgba(74,58,51,.18)}
+.strip{position:absolute;width:130px;background:#4a2f25;padding:9px;display:grid;gap:9px;box-shadow:6px 8px 0 rgba(74,58,51,.2)}
+.strip .ph{height:112px;background:repeating-linear-gradient(45deg,#e9d6cd 0 10px,#f3e5de 10px 20px);display:grid;place-items:center;color:#8a5a3c;font-size:12px;overflow:hidden}
+.strip img{width:100%;height:100%;object-fit:cover}
+.stamp{position:absolute;width:104px;height:104px;background:var(--cream);border-radius:50%;border:3px dashed var(--rose);display:grid;place-items:center;box-shadow:0 0 0 5px var(--cream)}
+
+/* القلب */
+.scratch-wrap{position:relative;width:min(330px,78vw);aspect-ratio:1/0.92;margin:18px auto 0}
+.heart-clip{position:absolute;inset:0;clip-path:path("M165 300 C 60 230, 0 170, 0 95 C 0 40, 42 0, 92 0 C 125 0, 152 18, 165 45 C 178 18, 205 0, 238 0 C 288 0, 330 40, 330 95 C 330 170, 270 230, 165 300 Z");}
+.secret{position:absolute;inset:0;background:linear-gradient(160deg,#e57b9d,#c4587d 60%,#a8405f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;padding-bottom:40px}
+.secret b{font-family:"Aref Ruqaa";font-size:clamp(40px,11vw,58px);text-shadow:0 2px 0 rgba(179,38,46,.35)}
+.secret span{font-family:Marhey;font-size:15px}
+#scr{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.heart-line{position:absolute;inset:-6px;pointer-events:none}
+.capy{position:absolute;bottom:4%;width:min(130px,26vw)}
+.h-title{font-family:Marhey;font-weight:600;color:#fff;font-size:clamp(20px,5vw,28px);text-shadow:0 2px 0 rgba(95,125,69,.5)}
+.h-sub{color:#fff;font-size:15px;margin-top:4px}
+
+/* الرسالة */
+.letter{position:relative;width:min(600px,94vw);max-height:84vh;overflow:auto;background:var(--cream);border:2.5px solid var(--line);border-radius:16px;padding:34px 30px 28px;text-align:right;box-shadow:6px 8px 0 rgba(74,58,51,.15)}
+.letter h2{font-family:Marhey;font-weight:700;font-size:24px;margin-bottom:12px}
+.letter p{font-size:16px;line-height:1.95;margin-bottom:10px}
+.letter .sig{font-family:"Aref Ruqaa";font-size:24px;color:#b8577a;text-align:left;margin-top:8px}
+.bow{position:absolute;top:-40px;right:-34px;width:130px;z-index:2;transform:rotate(12deg)}
+.next{margin-top:18px}
+@media (max-width:560px){
+  .collage .title{right:2%}.cd{width:96px;height:96px;top:12%}.vinyl{width:120px;height:120px}
+  .player{right:2%;top:24%;width:84vw}
+  .ph1{width:170px!important;height:232px!important;left:8%!important;top:50%!important}
+  .collage{height:88vh}.note{display:none}.board{height:88vh}
+  .strip{width:86px;padding:7px;gap:7px}.strip .ph{height:70px}
+  .sticker.mc{width:150px!important;height:180px!important;top:2%!important}
+  .sticker.mc svg{width:80px;height:80px}
+  .s1{right:6%!important;top:40%!important}.s2{right:40%!important;top:47%!important}
+  .stamp{width:78px;height:78px}.stamp svg{width:52px;height:52px}
+  .st1{top:3%!important}.st2{top:19%!important}.st3{top:35%!important;bottom:auto!important}
+  .letter h2{margin-right:56px}
+}
+.letter h2{margin-right:74px}
+.letter .bday{display:block;font-family:Marhey;color:var(--rose);font-size:14px;margin:0 74px 2px 0}
+.letter .prayer{background:#eef4e6;border-radius:10px;padding:12px 14px;border:1.5px dashed var(--matcha2)}
+.letter .closing{font-weight:500;color:#9b4a68}
+.letter .love{font-family:"Aref Ruqaa";font-size:21px;line-height:1.8;color:#b8577a;text-align:center;margin-top:16px}
+#mute{position:fixed;top:14px;left:14px;z-index:50;width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:var(--cream);font-size:18px;cursor:pointer;box-shadow:0 3px 0 var(--line);display:none}
+.hearts span{position:absolute;bottom:-30px;color:#f6c3d2;animation:rise linear infinite;pointer-events:none}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<button id="mute" aria-label="الصوت">♪</button>
+
+<!-- ١ · وصلك بريد -->
+<section class="scene bg-pink on" data-s="0">
+  <svg class="float" width="110" height="96" viewBox="0 0 110 96" aria-hidden="true">
+    <path d="M18 40 L22 6 L44 26 M92 40 L88 6 L66 26" fill="#fff" stroke="#4a3a33" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="55" cy="52" rx="44" ry="38" fill="#fff" stroke="#4a3a33" stroke-width="3"/>
+    <circle cx="38" cy="50" r="5" fill="#4a3a33"/><circle cx="72" cy="50" r="5" fill="#4a3a33"/>
+    <path d="M47 62 q8 12 16 0 z" fill="#e57b9d" stroke="#4a3a33" stroke-width="2.5" stroke-linejoin="round"/>
+    <ellipse cx="28" cy="62" rx="6" ry="3.5" fill="#f2a9c0"/><ellipse cx="82" cy="62" rx="6" ry="3.5" fill="#f2a9c0"/>
+    <path d="M6 54 h12 M6 62 h12 M92 54 h12 M92 62 h12" stroke="#4a3a33" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <h1 class="script" style="margin-top:6px">وصلك بريد</h1>
+  <p style="font-family:Marhey;color:#9b5a6f;font-size:15px;margin-top:-4px">بمناسبة عيد ميلادك يا ملاكي 🎂</p>
+  <svg id="box" width="230" height="200" viewBox="0 0 230 200" style="cursor:pointer;margin-top:8px" role="button" aria-label="افتحي الصندوق">
+    <ellipse cx="115" cy="188" rx="90" ry="9" fill="rgba(74,58,51,.15)"/>
+    <rect x="30" y="78" width="170" height="108" rx="12" fill="#a3bd84" stroke="#4a3a33" stroke-width="3"/>
+    <rect x="98" y="78" width="34" height="108" fill="#6f8f52" stroke="#4a3a33" stroke-width="3"/>
+    <g id="lid">
+      <rect x="22" y="48" width="186" height="40" rx="10" fill="#b4c99a" stroke="#4a3a33" stroke-width="3"/>
+      <rect x="98" y="48" width="34" height="40" fill="#6f8f52" stroke="#4a3a33" stroke-width="3"/>
+      <rect x="140" y="54" width="54" height="30" rx="3" fill="#fdf5e6" stroke="#4a3a33" stroke-width="2"/>
+      <path d="M167 75 c-10 -7 -10 -14 -4 -15 c3 0 4 2 4 3 c0 -1 1 -3 4 -3 c6 1 6 8 -4 15z" fill="#e57b9d"/>
+      <rect x="109" y="84" width="12" height="16" rx="3" fill="#e9c46a" stroke="#4a3a33" stroke-width="2"/>
+    </g>
+  </svg>
+  <p style="font-family:Marhey;margin-top:10px;color:#9b5a6f">اضغطي على الصندوق 🎁</p>
+</section>
+
+<!-- ٢ · تبين تعرفين؟ -->
+<section class="scene bg-pink" data-s="1">
+  <div class="win" id="askWin">
+    <svg class="doodle" style="top:-58px;left:-14px" width="96" height="80" viewBox="0 0 96 80" aria-hidden="true">
+      <circle cx="20" cy="18" r="13" fill="#b9825c" stroke="#4a3a33" stroke-width="2.5"/><circle cx="76" cy="18" r="13" fill="#b9825c" stroke="#4a3a33" stroke-width="2.5"/>
+      <circle cx="20" cy="18" r="6" fill="#e8c9a8"/><circle cx="76" cy="18" r="6" fill="#e8c9a8"/>
+      <ellipse cx="48" cy="48" rx="38" ry="32" fill="#b9825c" stroke="#4a3a33" stroke-width="2.5"/>
+      <ellipse cx="48" cy="58" rx="15" ry="11" fill="#e8c9a8"/>
+      <circle cx="34" cy="44" r="3.5" fill="#4a3a33"/><circle cx="62" cy="44" r="3.5" fill="#4a3a33"/>
+      <ellipse cx="48" cy="54" rx="4" ry="3" fill="#4a3a33"/><path d="M44 61 q4 4 8 0" stroke="#4a3a33" stroke-width="2" fill="none"/>
+      <rect x="14" y="70" width="68" height="10" fill="#b4c99a"/>
+    </svg>
+    <svg class="doodle" style="top:-48px;left:110px" width="70" height="40" viewBox="0 0 70 40" aria-hidden="true"><path d="M14 30c-14-10-12-22-4-22 4 0 6 3 6 5 0-2 2-5 6-5 8 0 9 12-8 22z M44 22c-10-7-9-15-3-15 3 0 4 2 4 3 0-1 1-3 4-3 6 0 7 8-5 15z" fill="#e57b9d" stroke="#4a3a33" stroke-width="2"/><path d="M60 8 l6 -6 M62 16 l8 -2" stroke="#4a3a33" stroke-width="2" stroke-linecap="round"/></svg>
+    <div class="bar"><i>_</i><i>□</i><i>×</i></div>
+    <div class="body">
+      <div class="q"><div class="ex">!</div><h2>تبين تعرفين وش<br>المفاجأة؟</h2></div>
+      <div class="choices"><button class="y" id="yesBtn">إيه، لو سمحت!</button><button class="n" id="noBtn">لا، شكراً</button></div>
+    </div>
+    <svg class="doodle" style="bottom:-26px;right:-30px" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><defs><pattern id="g" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fdf5e6"/><rect width="4" height="4" fill="#f2a9c0"/><rect x="4" y="4" width="4" height="4" fill="#f2a9c0"/></pattern></defs><path d="M32 58C6 40 2 26 8 14c6-10 20-10 24 2 4-12 18-12 24-2 6 12 2 26-24 44z" fill="url(#g)" stroke="#4a3a33" stroke-width="2.5"/></svg>
+  </div>
+</section>
+
+<!-- ٣ · متى اخترتك؟ -->
+<section class="scene bg-pink" data-s="2">
+  <div class="win" id="dateWin">
+    <svg class="doodle" style="top:-44px;left:20px" width="70" height="56" viewBox="0 0 96 80" aria-hidden="true">
+      <circle cx="20" cy="18" r="13" fill="#b9825c" stroke="#4a3a33" stroke-width="3"/><circle cx="76" cy="18" r="13" fill="#b9825c" stroke="#4a3a33" stroke-width="3"/>
+      <ellipse cx="48" cy="48" rx="38" ry="32" fill="#b9825c" stroke="#4a3a33" stroke-width="3"/><ellipse cx="48" cy="58" rx="15" ry="11" fill="#e8c9a8"/>
+      <circle cx="34" cy="44" r="3.5" fill="#4a3a33"/><circle cx="62" cy="44" r="3.5" fill="#4a3a33"/><ellipse cx="48" cy="54" rx="4" ry="3" fill="#4a3a33"/>
+    </svg>
+    <div class="bar"><i>_</i><i>□</i><i>×</i></div>
+    <div class="body">
+      <h2 style="font-family:Marhey;font-weight:600;font-size:20px">متى اخترتك؟</h2>
+      <p class="hint">اكتبي يوم أول بداية لنا 💗</p>
+      <div class="date" id="dateBox"><span data-i="0">dd</span>/<span data-i="1">mm</span>/<span data-i="2" class="y4">yyyy</span></div>
+      <div class="keys" id="keys"></div>
+      <button class="unlock" id="unlock">افتحي مفاجأتي ♡</button>
+      <p id="dateMsg"></p>
+    </div>
+    <svg class="doodle" style="top:50%;left:-34px" width="52" height="46" viewBox="0 0 52 46" aria-hidden="true"><rect x="2" y="2" width="42" height="32" rx="12" fill="#fff" stroke="#4a3a33" stroke-width="2.5"/><path d="M12 34 l-4 10 l12 -10" fill="#fff" stroke="#4a3a33" stroke-width="2.5" stroke-linejoin="round"/><path d="M23 27c-9-6-8-13-3-13 2 0 3 2 3 3 0-1 1-3 3-3 5 0 6 7-3 13z" fill="#e57b9d"/></svg>
+  </div>
+</section>
+
+<!-- ٤ · أغنية لك -->
+<section class="scene paper" data-s="3">
+  <div class="collage">
+    <div class="title"><h1 class="script">أغنية لك <span style="color:#e57b9d">♥</span></h1><p id="days" style="font-family:Marhey;font-size:14px;color:#9b5a6f;margin-top:-6px"></p></div>
+    <svg class="cd" viewBox="0 0 150 150" aria-hidden="true">
+      <circle cx="75" cy="75" r="72" fill="#e9e3f5" stroke="#4a3a33" stroke-width="2.5"/>
+      <circle cx="75" cy="75" r="72" fill="none" stroke="#f2a9c0" stroke-width="10" stroke-dasharray="8 14" opacity=".7"/>
+      <g fill="#b48fd6"><path d="M40 40 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z"/><path d="M100 100 l3 6 7 1 -5 4 1 7 -6 -4 -6 4 1 -7 -5 -4 7 -1z"/></g>
+      <g fill="#e57b9d"><path d="M108 44c-7-5-7-10-2-10 2 0 3 1 3 2 0-1 1-2 3-2 5 0 5 5-4 10z"/><path d="M46 104c-7-5-7-10-2-10 2 0 3 1 3 2 0-1 1-2 3-2 5 0 5 5-4 10z"/></g>
+      <circle cx="75" cy="75" r="20" fill="#fdf5e6" stroke="#4a3a33" stroke-width="2.5"/><circle cx="75" cy="75" r="6" fill="#f8ece0" stroke="#4a3a33" stroke-width="2"/>
+    </svg>
+    <svg class="vinyl" viewBox="0 0 170 170" aria-hidden="true"><circle cx="85" cy="85" r="82" fill="#2a2222"/><circle cx="85" cy="85" r="62" fill="none" stroke="#3d3333" stroke-width="2"/><circle cx="85" cy="85" r="46" fill="none" stroke="#3d3333" stroke-width="2"/><circle cx="85" cy="85" r="26" fill="#e57b9d"/><circle cx="85" cy="85" r="4" fill="#f8ece0"/></svg>
+    <div class="player">
+      <div class="cover">🎧</div>
+      <div style="flex:1;min-width:0">
+        <h3 id="songName">وعمري ما أشكي من حبك</h3>
+        <small id="songArtist">أم كلثوم</small>
+        <div class="bar2"><b id="prog"></b></div>
+      </div>
+      <button class="play" id="play" aria-label="شغلي">▶</button>
+    </div>
+    <div class="photo ph1" style="width:220px;height:300px;left:10%;top:30%;transform:rotate(5deg);z-index:2"><div class="tape"></div><div class="ph"><img src="photos/us.jpg" alt="حمودي وملاكي"></div></div>
+    <p class="note" style="top:28%;right:0;transform:rotate(-8deg)">كل ما<br>أسمعها<br>أتذكرك</p>
+    <p class="note" style="bottom:6%;right:40%;transform:rotate(4deg)">نفس الأغنية<br>دايماً ♡</p>
+    <button class="pill" data-go="4" style="position:absolute;bottom:2%;right:12%;z-index:4">كملي ♡</button>
+  </div>
+  <audio id="song" src="song.mp3" preload="none"></audio>
+</section>
+
+<!-- ٦ · السر الأخير -->
+<section class="scene bg-green" data-s="4">
+  <p class="h-title">عندي لك سر أخير…</p>
+  <p class="h-sub">امسحي القلب عشان تعرفينه ♡</p>
+  <div class="scratch-wrap" id="sw">
+    <div class="heart-clip">
+      <div class="secret"><span>السر هو…</span><b>أحبك</b><span>وكل عام وأنتي ملاكي 🎂</span></div>
+      <canvas id="scr"></canvas>
+    </div>
+  </div>
+  <button class="pill" id="toLetter" data-go="5" style="margin-top:14px;visibility:hidden">كملي ♡</button>
+  <svg class="capy" style="right:4%" viewBox="0 0 130 130" aria-hidden="true">
+    <ellipse cx="65" cy="124" rx="50" ry="5" fill="rgba(74,58,51,.15)"/>
+    <ellipse cx="65" cy="88" rx="44" ry="36" fill="#d09a6b" stroke="#4a3a33" stroke-width="3"/>
+    <rect x="28" y="22" width="74" height="62" rx="30" fill="#d09a6b" stroke="#4a3a33" stroke-width="3"/>
+    <ellipse cx="38" cy="26" rx="7" ry="6" fill="#b07a4f" stroke="#4a3a33" stroke-width="2.5"/><ellipse cx="92" cy="26" rx="7" ry="6" fill="#b07a4f" stroke="#4a3a33" stroke-width="2.5"/>
+    <circle cx="48" cy="50" r="3.5" fill="#4a3a33"/><circle cx="82" cy="50" r="3.5" fill="#4a3a33"/>
+    <ellipse cx="65" cy="64" rx="15" ry="10" fill="#b07a4f"/><path d="M60 62 h3 M67 62 h3" stroke="#4a3a33" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="40" cy="62" rx="6" ry="3.5" fill="#f2a9c0"/><ellipse cx="90" cy="62" rx="6" ry="3.5" fill="#f2a9c0"/>
+    <path d="M65 96 v-14" stroke="#5f7d45" stroke-width="3"/><circle cx="65" cy="78" r="7" fill="#e57b9d" stroke="#4a3a33" stroke-width="2"/><circle cx="65" cy="78" r="2.5" fill="#e9c46a"/>
+    <ellipse cx="54" cy="96" rx="8" ry="6" fill="#b07a4f" stroke="#4a3a33" stroke-width="2"/><ellipse cx="76" cy="96" rx="8" ry="6" fill="#b07a4f" stroke="#4a3a33" stroke-width="2"/>
+  </svg>
+  <svg class="capy" style="left:4%" viewBox="0 0 130 130" aria-hidden="true">
+    <ellipse cx="65" cy="124" rx="50" ry="5" fill="rgba(74,58,51,.15)"/>
+    <ellipse cx="65" cy="88" rx="44" ry="36" fill="#d09a6b" stroke="#4a3a33" stroke-width="3"/>
+    <rect x="28" y="22" width="74" height="62" rx="30" fill="#d09a6b" stroke="#4a3a33" stroke-width="3"/>
+    <ellipse cx="38" cy="26" rx="7" ry="6" fill="#b07a4f" stroke="#4a3a33" stroke-width="2.5"/><ellipse cx="92" cy="26" rx="7" ry="6" fill="#b07a4f" stroke="#4a3a33" stroke-width="2.5"/>
+    <path d="M44 50 q4 -4 8 0 M78 50 q4 -4 8 0" stroke="#4a3a33" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="65" cy="64" rx="15" ry="10" fill="#b07a4f"/><path d="M60 62 h3 M67 62 h3" stroke="#4a3a33" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="40" cy="62" rx="6" ry="3.5" fill="#f2a9c0"/><ellipse cx="90" cy="62" rx="6" ry="3.5" fill="#f2a9c0"/>
+    <g transform="rotate(-14 30 40)"><rect x="6" y="28" width="34" height="24" rx="3" fill="#fdf5e6" stroke="#4a3a33" stroke-width="2.5"/><path d="M6 30 l17 12 l17 -12" fill="none" stroke="#4a3a33" stroke-width="2"/><path d="M23 48c-5-3-5-7-2-7 1 0 2 1 2 2 0-1 1-2 2-2 3 0 3 4-2 7z" fill="#e57b9d"/></g>
+    <ellipse cx="34" cy="72" rx="8" ry="10" fill="#b07a4f" stroke="#4a3a33" stroke-width="2"/>
+  </svg>
+</section>
+
+<!-- ٧ · الرسالة -->
+<section class="scene bg-green" data-s="5">
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+  <div class="letter">
+    <svg class="bow" viewBox="0 0 130 120" aria-hidden="true">
+      <path d="M65 50 C 30 10, 0 20, 8 50 C 14 72, 44 66, 65 50 Z" fill="#d9e6c6" stroke="#4a3a33" stroke-width="3"/>
+      <path d="M65 50 C 100 10, 130 20, 122 50 C 116 72, 86 66, 65 50 Z" fill="#d9e6c6" stroke="#4a3a33" stroke-width="3"/>
+      <path d="M58 58 L40 112 L52 104 L58 116 L64 60 M72 58 L90 112 L78 104 L72 116 L66 60" fill="#c5d8a7" stroke="#4a3a33" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="55" y="40" width="20" height="22" rx="7" fill="#b4c99a" stroke="#4a3a33" stroke-width="3"/>
+    </svg>
+    <svg class="doodle" style="top:18px;left:20px" width="60" height="50" viewBox="0 0 60 50" aria-hidden="true"><path d="M20 44C4 32 2 20 8 14c6-6 12-2 12 4 0-6 8-10 12-4 6 6 4 18-12 30z" fill="#f2a9c0" stroke="#4a3a33" stroke-width="2"/><path d="M46 24c-8-6-7-12-3-12 2 0 3 2 3 3 0-1 1-3 3-3 4 0 5 6-3 12z" fill="#e57b9d" stroke="#4a3a33" stroke-width="1.5"/></svg>
+    <small class="bday">كل عام وأنتي بخير 🎂</small>
+    <h2>ملاكي…</h2>
+    <p>اليوم عيد ميلادك، ووالله يا عيوني ما عرفت كيف أبدأ هالكلام. أنا الشخص اللي طول عمره ما كان يهتم لأعياد الميلاد، ولا كان يفرق معه يوم عن يوم، لقيت نفسي أعد الأيام لهاليوم وأنتظره بشوق كأنه عيدي أنا. لأنه مو يوم عادي… هذا اليوم اللي جت فيه للدنيا الإنسانة اللي صارت دنيتي كلها.</p>
+    <p>تدرين؟ لو أحد قال لي قبل كم سنة إن في شخص بيدخل حياتي ويقلبها بهالشكل، كنت ضحكت. أنا اللي ما كنت أؤمن بالحب ولا بالعلاقات، وكنت أقول لنفسي كل مرة: بلاش تتعلق، بلاش تدخّل قلبك في شي ما تعرف نهايته. لكن قلبي يا ملاكي كان قد اختارك من أول كلمة، وأنا كنت آخر من يعترف. كأن في داخلي مكان ظل فاضي طول هالسنين يستناك أنتي بالذات، ولما جيتي… فهمت أخيرًا ليش ما قدر أحد يملاه غيرك.</p>
+    <p>سمّيتك ملاكي، ومو اسم دلع أقوله وخلاص، ولا كلمة حلوة أكررها عشان أفرحك. سمّيتك ملاكي لأنك فعلًا مو بشر عادي في عيوني. جيتي بطريقة ما توقعتها، ولمستي مكان في قلبي ما كنت أعرف إنه موجود، وصرتي مع الوقت الشخص اللي مجرد وجوده يغير يومي كله. أنتي الاستثناء… الاستثناء الوحيد اللي كل ما حاولت أتعامل معه كأنه شي عادي، اكتشفت إنه أبعد ما يكون عن العادي.</p>
+    <p>تتذكرين كيف بدأنا؟ كنا نتكلم وبس، وبعدها صرت أنتظر كلامك، وبعدها صرت ألاحظ غيابك، وأحفظ الأشياء اللي تحبيها واللي تزعلك، وأتذكر كلامك حتى بعد ما ينتهي الحديث. صرت أحب أسمع منك كل شي، حتى التفاصيل اللي تشوفيها عادية، لأنها منك أنتي. أحب فويساتك، وضحكتك اللي تغير مزاجي كله، وعفويتك، وطريقتك في الكلام، واللحظات اللي تكوني فيها على طبيعتك بلا أي تكلف.</p>
+    <p>وما أنسى أبدًا يوم الحادث. وسط كل اللي صار، كنتي أنتي اللي لاحظتي غيابي، وأنتي اللي سألتي واهتميتي. يمكن بالنسبة لك كان شي طبيعي، لكن بالنسبة لي كان أكبر من سؤال… كان أول مرة أحس إن فيه أحد في هالدنيا ما يمر غيابي عليه مرور عادي. ومن يومها حسيت من أعماق قلبي إنك الشخص اللي ربي كان مخبيه لي بعد كل هالسنين.</p>
+    <p>وأتذكر يوم فتحتي لي قلبك، وحكيتي لي عن أهلك وعن الأشياء اللي في داخلك. ما تدرين قد إيش هاللحظة عنت لي. حسيت إنك أعطيتيني مفتاح عالم ما تعطينه لأي أحد، ومن وقتها وأنا أبغى أصون هالثقة بعمري. أبغى أكون أمانك، الشخص اللي تلجئي له بلا خوف، واللي يفهمك حتى لما ما تعرفي ترتبي كلامك. أبغى أعوضك عن كل مرة حسيتي فيها إنك لحالك، وعن كل كلمة كتمتيها وكان نفسك تقوليها.</p>
+    <p>وبعدين صرتي تقولين لي «حمودي»… يا الله يا ملاكي. اسم سمعته طول عمري، وفجأة صار له معنى ثاني لما يطلع منك أنتي. وهنا فهمت إن الحب يغير معنى الأشياء بدون ما يغير شكلها: الاسم هو الاسم، والكلام هو الكلام، بس لما يجي منك يصير شي ثاني تمامًا.</p>
+    <p>صرتي مرتبطة عندي بكل شي: بالابتسامة اللي تجيني وأنا أقرأ رسالتك، وبالشعور اللي يرافقني لما أسمع صوتك، وبذاك الإحساس الغريب اللي يخليني حتى وأنا مشغول أطالع جوالي وأتمنى ألقى منك كلمة. وصلتي لمرحلة صرتي فيها كل تفكيري… بعيدة عن عيوني، بس قريبة مني بطريقة ما تفسرها مسافة ولا مكان.</p>
+    <p>يمكن العالم يشوفك إنسانة عادية، ويمكن تمري في يوم أحدهم بدون ما يلتفت، بس هم ما يعرفونك مثل ما أعرفك أنا. ما يعرفون كيف ضحكتك تقدر تقلب يومي، وكيف كلمة منك تظل في بالي ساعات، وكيف أبسط تفاصيلك لها مكان في قلبي أكبر من حجمها بألف مرة.</p>
+    <p>ولو أقدر أعطيك عيوني للحظة وحدة، مو عشان تشوفي شكلك، بل عشان تشوفي نفسك بالمكانة اللي لك في قلبي… كان فهمتي ليش كل هالكلام، وليش كل هالمشاعر، وليش ما أقدر أبدًا أتعامل مع وجودك كأنه شي عادي.</p>
+    <p>وأبغاك تعرفي شي: ما حبيتك لأنك كاملة، ولا لأنك لازم تكوني دايمًا بخير وتضحكي. أحبك وأنتي تضحكي، وأحبك وأنتي ساكتة، وأحبك وأنتي عفوية، وأحبك وأنتي تعبانة وما عندك طاقة لأي شي. أحب تفاصيلك اللي تعرفيها عن نفسك، والتفاصيل اللي عمرك ما انتبهتي لها. أحبك لأنك أنتي… وبس، وهذا يكفي ويزيد.</p>
+    <p>حكايتنا ما كانت مثالية: ضحكنا وزعلنا وتناقشنا، ومرت علينا لحظات كان الكلام فيها صعب. بس أحلى شي فينا إننا كل مرة كنا نرجع لبعض، لأن اللي بيننا يستاهل. وما أوعدك إني بكون كامل، أنا إنسان وممكن أقصّر، لكن أوعدك إن حبي لك ما يكون كلام في مناسبة وتخلص. يكون اهتمام تحسيه، وأمان ترجعي له، وحضن ما تحتاجي تشرحي له نفسك ألف مرة. أبغى أكون لك الطمأنينة بدل التعب، والراحة بدل الخوف، والحنان بدل القسوة.</p>
+    <p>أتخيل يا ملاكي كيف بنكون بعد سنين، وكيف بنحكي لأطفالنا عن أول أيامنا، وعن أول مرة قلتي لي حمودي، وعن السهرات اللي حرمنا فيها نفسنا من النوم بس عشان نكمل كلامنا. وأتخيل كيف بنضحك على الأشياء اللي كنا نبالغ فيها، ونطالع ورا ونقول: يا الله، شوفوا كيف بدأنا، وشوفوا كم كبر هالحب معنا.</p>
+    <p>وإذا رجع بي الزمن لأول يوم كلمتك فيه، وأنا أعرف كل اللي أعرفه عنك اليوم… والله بختار أتعرف عليك من جديد. وبختارك كل مرة، من بين كل الناس، وفي كل حياة.</p>
+    <p>ومهما كتبت، أحس إن في داخلي كلام أكثر ما قدرت أقوله، ومشاعر أكبر من أن تتسع لها رسالة. لأنك ببساطة مو مثل الكل… أنتي اللي اختارها قلبي من بين الجميع.</p>
+    <p>شكرًا لأنك جيتي للدنيا، وشكرًا لأنك دخلتي حياتي، وشكرًا لأنك سمحتي لي أعرفك وأحبك.</p>
+    <p class="prayer">يا رب يا ملاكي يجمعنا على خير، ويكتب لنا من الأيام أجملها، ومن الفرح نصيب كبير، ومن الطمأنينة ما يريح قلوبنا. ويا رب يعيننا نحافظ على هالحب ونكبّره، وتظل بيننا المودة والرحمة والصدق مهما تغيرت الأيام، ويا رب تكمل قصتنا بالحلال.</p>
+    <p class="closing">كل عام وأنتي أجمل ما عرفت، وأحن ما شعرت، وأقرب من سكن قلبي، وأغلى من مرت به أيامي.<br>كل عام وأنتي ملاكي، وحبيبتي، واستثنائيتي الوحيدة.<br>كل عام وأنا أحبك أكثر، وأعرفك أكثر، وأحمد ربي إني عرفتك… والحمدلله إن قلبي اللي ما كان يؤمن بكل هذا، لقى فيك استثناءه الجميل.</p>
+    <p class="love">أحبك يا ملاكي، أحبك يا عيوني،<br>أحبك حب أكبر من قدرتي على وصفه، وأعمق من أن تختصره رسالة 💜<br></p>
+    <p class="sig">— حمودي ♡</p>
+    <div style="text-align:center"><button class="pill next" data-go="0">من البداية ↺</button></div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+/* غيّر هنا: يوم البداية (يوم/شهر/سنة) */
+const DATE = ["24","10","2025"];
+
+const $ = s => document.querySelector(s);
+const scenes = [...document.querySelectorAll(".scene")];
+function go(i){ scenes.forEach(s => s.classList.toggle("on", +s.dataset.s === i)); if(i===4) setupScratch(); if(i===5) party({particleCount:120,spread:100,origin:{y:.3}}); }
+document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(+b.dataset.go)));
+const party = (o={}) => window.confetti && confetti(Object.assign({particleCount:80,spread:75,colors:["#f2a9c0","#e57b9d","#b4c99a","#fdf5e6","#93b073"],shapes:["circle","square"]},o));
+
+/* ١ · الصندوق */
+$("#box").addEventListener("click", () => {
+  const lid = $("#lid"); lid.style.transition = "transform .7s cubic-bezier(.22,1,.36,1)"; lid.style.transformOrigin = "115px 68px";
+  lid.style.transform = "translate(0,-60px) rotate(-14deg)"; party({origin:{y:.65}});
+  startSong();
+  setTimeout(() => go(1), 1100);
+});
+
+/* ٢ · نوافذ الخطأ */
+const errs = ["الجواب هذا غلط 😤","ما فيه خيار «لا» هنا","النظام زعلان منك 🥺","جربي الزر الأخضر 👀","خطأ: قلبي ما يقبل"];
+let nNo = 0;
+$("#noBtn").addEventListener("click", () => {
+  const w = document.createElement("div"); w.className = "err";
+  w.innerHTML = `<div class="bar"><span>خطأ</span><span>×</span></div><p><b>×</b><span></span></p><button>تمام</button>`;
+  w.querySelector("p span").textContent = errs[nNo % errs.length];
+  w.style.left = (8 + Math.random() * (innerWidth - 210)) + "px"; w.style.top = (10 + Math.random() * (innerHeight - 140)) + "px";
+  w.querySelector("button").onclick = () => w.remove(); document.body.appendChild(w);
+  nNo++; const y = $("#yesBtn"); y.style.transform = `scale(${Math.min(1.5, 1 + nNo * .08)})`;
+  if(nNo >= 4) $("#noBtn").textContent = "طيب إيه 🙈", $("#noBtn").onclick = yes;
+});
+function yes(){ document.querySelectorAll(".err").forEach(e => e.remove()); party({origin:{y:.55}}); setTimeout(() => go(2), 500); }
+$("#yesBtn").addEventListener("click", yes);
+
+/* ٣ · لوحة الأرقام */
+const lens = [2,2,4], vals = ["","",""]; let cur = 0;
+const slots = [...document.querySelectorAll("#dateBox span")], ph = ["dd","mm","yyyy"];
+function draw(){ slots.forEach((s,i) => { s.textContent = vals[i] || ph[i]; s.classList.toggle("f", !!vals[i]); s.classList.toggle("cur", i === cur); }); }
+["1","2","3","4","5","6","7","8","9","C","0","⌫"].forEach(k => {
+  const b = document.createElement("button"); b.textContent = k; $("#keys").appendChild(b);
+  b.onclick = () => {
+    if(k === "C"){ vals.fill(""); cur = 0; }
+    else if(k === "⌫"){ if(!vals[cur] && cur > 0) cur--; vals[cur] = vals[cur].slice(0,-1); }
+    else { if(vals[cur].length >= lens[cur] && cur < 2) cur++; if(vals[cur].length < lens[cur]) vals[cur] += k; if(vals[cur].length === lens[cur] && cur < 2) cur++; }
+    draw();
+  };
+});
+slots.forEach((s,i) => s.onclick = () => { cur = i; draw(); });
+draw();
+$("#unlock").onclick = () => {
+  const ok = +vals[0] === +DATE[0] && +vals[1] === +DATE[1] && vals[2] === DATE[2];
+  if(ok){ party({particleCount:120,origin:{y:.6}}); setTimeout(() => go(3), 700); }
+  else { const w = $("#dateWin"); w.classList.remove("shake"); void w.offsetWidth; w.classList.add("shake");
+    const m = $("#dateMsg"); m.classList.add("tip");
+    m.textContent = vals.some(v => !v) ? "كملي التاريخ كامل 💗" : "عشانك ملاكي ما أبيك تفكري كثير 💗 تاريخ تعارفنا هو ٢٤ من شهر ١٠، ٢٠٢٥"; }
+};
+
+/* زر الصوت والقلوب الطايرة */
+$("#mute").onclick = () => { song.muted = !song.muted; $("#mute").textContent = song.muted ? "🔇" : "♪"; };
+for(let i = 0; i < 14; i++){ const h = document.createElement("span"); h.textContent = "♥";
+  h.style.cssText = `left:${Math.random()*100}%;font-size:${14+Math.random()*22}px;animation-duration:${7+Math.random()*7}s;animation-delay:${-Math.random()*12}s`; $("#hearts").appendChild(h); }
+
+/* عدد الأيام من يوم التعارف */
+const days = Math.floor((Date.now() - new Date(+DATE[2], +DATE[1]-1, +DATE[0])) / 864e5);
+$("#days").textContent = `من ٢٤ أكتوبر ٢٠٢٥… صار لنا ${days.toLocaleString("ar-EG")} يوم 💗`;
+
+/* ٤ · الأغنية */
+const song = $("#song"); let fake = null, fp = 0;
+$("#play").onclick = () => {
+  if(!song.paused || fake){ stopSong(); return; }
+  $("#play").textContent = "❚❚";
+  song.play().catch(() => { fake = setInterval(() => { fp = (fp + .4) % 100; $("#prog").style.width = fp + "%"; }, 100); });
+};
+song.ontimeupdate = () => { if(song.duration) $("#prog").style.width = (song.currentTime / song.duration * 100) + "%"; };
+function startSong(){ song.preload = "auto"; song.volume = 0; song.play().then(() => { $("#play").textContent = "❚❚"; $("#mute").style.display = "block"; let v = 0; const f = setInterval(() => { v = Math.min(1, v + .05); song.volume = v; if(v >= 1) clearInterval(f); }, 120); }).catch(() => {}); }
+function stopSong(){ song.pause(); clearInterval(fake); fake = null; $("#play").textContent = "▶"; }
+
+/* ٦ · امسحي القلب */
+let scrReady = false;
+function setupScratch(){
+  if(scrReady) return; scrReady = true;
+  const c = $("#scr"), ctx = c.getContext("2d"), r = c.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  c.width = r.width * dpr; c.height = r.height * dpr; ctx.scale(dpr, dpr);
+  const g = ctx.createLinearGradient(0,0,r.width,r.height); g.addColorStop(0,"#f7c9d6"); g.addColorStop(1,"#eaa3bb");
+  ctx.fillStyle = g; ctx.fillRect(0,0,r.width,r.height);
+  ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.font = "600 18px Marhey"; ctx.textAlign = "center";
+  ctx.fillText("امسحي هنا ♡", r.width/2, r.height*0.45);
+  ctx.globalCompositeOperation = "destination-out"; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = 42;
+  let down = false, lx, ly, done = false;
+  const pos = e => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  c.addEventListener("pointerdown", e => { down = true; [lx,ly] = pos(e); c.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.arc(lx,ly,21,0,7); ctx.fill(); });
+  c.addEventListener("pointermove", e => { if(!down) return; const [x,y] = pos(e); ctx.beginPath(); ctx.moveTo(lx,ly); ctx.lineTo(x,y); ctx.stroke(); lx = x; ly = y; });
+  const up = () => { down = false; if(done) return;
+    const d = ctx.getImageData(0,0,c.width,c.height).data; let clear = 0, n = 0;
+    for(let i = 3; i < d.length; i += 4*40){ n++; if(d[i] < 20) clear++; }
+    if(clear / n > .45){ done = true; c.style.transition = "opacity .8s"; c.style.opacity = 0; party({particleCount:140,spread:100,origin:{y:.55}}); $("#toLetter").style.visibility = "visible"; }
+  };
+  c.addEventListener("pointerup", up); c.addEventListener("pointercancel", up);
+}
+</script>
+</body>
+</html>
